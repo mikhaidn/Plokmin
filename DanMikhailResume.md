@@ -11,7 +11,7 @@ Experience
 ---------
 
 ---------------------------------------------------------------------                          -------------------
-**Verily Life Sciences (Alphabet)**, Software Engineer | (Boston, MA)                          July 2022 - Present
+**Verily Life Sciences (Alphabet)**, Software Engineer | (Boston, MA)                          July 2022 - August 2026
 ---------------------------------------------------------------------                          -------------------
 
 * **Cross-System Technical Leadership**
