@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daniel Mikhail · Plokmin</title>
+  <meta name="description" content="Daniel “Plokmin” Mikhail — software engineer. Projects, writing, and miscellaneous experiments.">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --line: #e8e3db;
+      --accent: #3a5bd9;
+      --accent-soft: #eef1fd;
+      --radius: 12px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14151a;
+        --surface: #1c1e24;
+        --text: #ecebe8;
+        --muted: #9a978f;
+        --line: #2c2f37;
+        --accent: #8ea6ff;
+        --accent-soft: #232842;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    main { max-width: 760px; margin: 0 auto; padding: 72px 24px 48px; }
+
+    /* Header */
+    header h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.02em; }
+    header .aka { color: var(--muted); font-weight: 400; }
+    header .role { color: var(--muted); margin: 0 0 18px; font-size: 1.05rem; }
+    header p.bio { margin: 0 0 22px; max-width: 60ch; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .links a {
+      display: inline-block; padding: 6px 14px; border: 1px solid var(--line);
+      border-radius: 999px; background: var(--surface); color: var(--text); font-size: 0.92rem;
+    }
+    .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .links a.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .links a.primary:hover { opacity: 0.9; color: var(--bg); }
+
+    /* Sections */
+    section { margin-top: 56px; }
+    h2 {
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--muted); font-weight: 600; margin: 0 0 16px;
+      padding-bottom: 8px; border-bottom: 1px solid var(--line);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 18px 20px; transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .card.featured { grid-column: 1 / -1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding: 0; list-style: none; }
+    .tags li, .tags a {
+      font-size: 0.78rem; padding: 2px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .sub { margin: 12px 0 0; padding-left: 18px; font-size: 0.9rem; color: var(--muted); }
+    .sub li { margin: 2px 0; }
+
+    /* Writing list */
+    .list { list-style: none; padding: 0; margin: 0; }
+    .list li { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; gap: 16px; align-items: baseline; }
+    .list li:last-child { border-bottom: 0; }
+    .list a { font-weight: 600; white-space: nowrap; }
+    .list span { color: var(--muted); font-size: 0.95rem; }
+    @media (max-width: 560px) {
+      main { padding-top: 48px; }
+      header h1 { font-size: 2rem; }
+      .grid { grid-template-columns: 1fr; }
+      .list li { flex-direction: column; gap: 2px; }
+      .list a { white-space: normal; }
+    }
+
+    footer {
+      margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    footer button {
+      background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer;
+    }
+
+    /* Orbits cursor companion */
+    #orbit-container {
+      position: fixed; left: 0; top: 0; width: 150px; height: 150px;
+      pointer-events: none; z-index: 1000; transform: translate(-50%, -50%);
+      display: none;
+    }
+    #orbit-container iframe { border: 0; width: 150px; height: 150px; }
+  </style>
+</head>
+<body>
+  <div id="orbit-container" aria-hidden="true"></div>
+
+  <main>
+    <header>
+      <h1>Daniel Mikhail <span class="aka">· Plokmin</span></h1>
+      <p class="role">Software Engineer · Boston, MA · he/him</p>
+      <p class="bio">
+        I build platform services, developer tooling, and full-stack systems — most recently
+        healthcare platform infrastructure at Verily. On the side: small web apps, math rabbit holes,
+        and guides for things people keep asking me about.
+      </p>
+      <ul class="links">
+        <li><a class="primary" href="DanMikhailResume.pdf">Resume (PDF)</a></li>
+        <li><a href="DanMikhailResume.html">Resume (web)</a></li>
+        <li><a href="https://github.com/mikhaidn">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/danmikhail/">LinkedIn</a></li>
+      </ul>
+    </header>
+
+    <section id="software">
+      <h2>Software</h2>
+      <div class="grid">
+        <article class="card featured">
+          <h3><a href="https://mikhaidn.github.io/PlokminFun/">Plokmin Fun</a></h3>
+          <p>A growing collection of small, mobile-friendly web apps and games built on a shared
+            React/TypeScript component library — solitaire, puzzles, a browser video trimmer,
+            a JavaScript playground, and peer-to-peer collaborative docs.</p>
+          <ul class="tags">
+            <li><a href="https://mikhaidn.github.io/PlokminFun/freecell/">FreeCell</a></li>
+            <li><a href="https://mikhaidn.github.io/PlokminFun/klondike/">Klondike</a></li>
+            <li><a href="https://mikhaidn.github.io/PlokminFun/light-vod-editor/">Video Editor</a></li>
+            <li><a href="https://mikhaidn.github.io/PlokminFun/">More apps →</a></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3><a href="https://github.com/mikhaidn/ElGatoDriver">Stream Deck Interface</a></h3>
+          <p>Custom Python HID interface for Elgato Stream Deck hardware, with cross-platform (macOS, Windows) audio controls.</p>
+          <ul class="tags"><li>Python</li><li>HID</li></ul>
+        </article>
+
+        <article class="card">
+          <h3><a href="orbits/index.html">Orbits!</a></h3>
+          <p>A mini WebGL solar system — two planets and some moons. (It's also the thing following your cursor.)</p>
+          <ul class="tags"><li>WebGL2</li><li>GLSL</li></ul>
+        </article>
+
+        <article class="card">
+          <h3><a href="tetris/index.html">Tetris</a></h3>
+          <p>Canvas falling-block game with ghost piece, hard drop, pause menu, and adjustable board size.</p>
+          <ul class="tags"><li>JavaScript</li><li>Canvas</li></ul>
+        </article>
+
+        <article class="card">
+          <h3><a href="down-payment-calculator.html">Down Payment Calculator</a></h3>
+          <p>A bare-bones static page to estimate monthly payments from home price and loan parameters.</p>
+          <ul class="tags"><li>HTML</li><li>JavaScript</li></ul>
+        </article>
+
+        <article class="card featured">
+          <h3><a href="https://github.com/mikhaidn/SemiprimeCalculations">Goldbach Conjecture Research</a></h3>
+          <p>If there's a square that isn't a square distance away from a semiprime, Goldbach's Conjecture is false.
+            Using bitmapping and multithreading, I extended the documented search space of two OEIS sequences by six orders of magnitude.</p>
+          <ul class="sub">
+            <li><a href="https://oeis.org/A241922">OEIS A241922</a> — every integer &gt; 2 seems to be a square distance from a semiprime</li>
+            <li><a href="https://oeis.org/A100570">OEIS A100570</a> — the (seemingly finite) numbers that aren't a square plus a semiprime</li>
+            <li><a href="https://raw.githubusercontent.com/mikhaidn/SemiprimeCalculations/main/Summary%20of%202%5E28%20results">Raw data up to 2<sup>28</sup></a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="writing">
+      <h2>Writing</h2>
+      <ul class="list">
+        <li><a href="stemstuff.html">Pre-College STEM</a><span>STEM resources a high-schooler may find useful, plus notes on college applications.</span></li>
+        <li><a href="Macaron101.html">Intro to Macarons</a><span>A high-level guide to making your own French macarons.</span></li>
+        <li><a href="LinuxTerminalBeginner.html">Intro to the Unix Shell</a><span>A checklist for teaching yourself the command line.</span></li>
+        <li><a href="FruitCake.html">Fruit Cake</a><span>My grandma's fruit cake recipe.</span></li>
+        <li><a href="https://www.reddit.com/r/SSBM/comments/omxglo/summit_11_finals_lore_for_nonmelee_players/">Summit 11 Finals Lore</a><span>Esports storylines from Smash Summit 11, written for non-Melee players.</span></li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>© Daniel Mikhail</span>
+      <button id="orbit-toggle" type="button" hidden>Hide orbits</button>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // Cursor-following Orbits: only for mouse users who haven't asked for reduced motion.
+      var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!fine || calm) return;
+
+      var box = document.getElementById('orbit-container');
+      var toggle = document.getElementById('orbit-toggle');
+      var on = localStorage.getItem('orbits') !== 'off';
+      var started = false;
+
+      function move(e) { box.style.display = 'block'; box.style.left = e.clientX + 'px'; box.style.top = e.clientY + 'px'; }
+      function start() {
+        if (!box.firstChild) {
+          var f = document.createElement('iframe');
+          f.src = 'orbits/index.html'; f.scrolling = 'no'; f.tabIndex = -1; f.title = 'Orbits';
+          box.appendChild(f);
+        }
+        if (!started) { document.addEventListener('mousemove', move); started = true; }
+      }
+      function stop() {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        document.removeEventListener('mousemove', move); started = false;
+      }
+      function render() {
+        toggle.textContent = on ? 'Hide orbits' : 'Show orbits';
+        on ? start() : stop();
+      }
+      toggle.hidden = false;
+      toggle.addEventListener('click', function () {
+        on = !on; localStorage.setItem('orbits', on ? 'on' : 'off'); render();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
