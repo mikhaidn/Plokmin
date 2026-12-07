@@ -29,9 +29,6 @@
   --accent: #8ea6ff;
   --accent-soft: #232842;
 }
-:root { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -110,7 +107,7 @@ footer button {
   pointer-events: none; z-index: 1000; transform: translate(-50%, -50%);
   display: none;
 }
-#orbit-container iframe { border: 0; width: 150px; height: 150px; }
+#orbit-container iframe { color-scheme: normal; border: 0; width: 150px; height: 150px; }
 
 /* ---------- Article pages (_layouts/default.html) ---------- */
 .topbar { margin-bottom: 40px; font-size: 0.92rem; }
