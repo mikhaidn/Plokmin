@@ -5,6 +5,7 @@
 ### Lists and Stringss
 Useful Problems:
 * https://neetcode.io/problems/string-encode-and-decode (medium)
+
 ```python
 # Basic sort (returns list of characters)
 s = "hello"
@@ -51,6 +52,7 @@ The set() function removes all duplicate elements since sets only contain unique
 * Sets are unordered, so the elements may not maintain their original order
 * You can also create a set directly using curly braces: my_set = {1, 2, 3}
 * Sets are mutable (can be modified) but can only contain immutable elements
+
 ```python
 
 # Creating a list
@@ -91,6 +93,7 @@ disjoint = A.isdisjoint(B)  # True if no common elements
 ```
 
 ### defaultdict
+
 ```python
 from collections import defaultdict
 
@@ -164,6 +167,7 @@ d.reverse()        # Reverse the deque
 Recommended problem: https://neetcode.io/problems/top-k-elements-in-list
 
 Basically `Counter` behind the scenes: https://www.geeksforgeeks.org/counters-in-python-set-1/
+
 ```python
 import heapq
 

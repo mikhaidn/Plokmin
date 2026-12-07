@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <main>
+    <nav class="topbar"><a href="{{ '/' | relative_url }}">← Daniel Mikhail · Plokmin</a></nav>
+    <article class="prose">
+      {{ content }}
+    </article>
+    <footer>
+      <span>© Daniel Mikhail</span>
+      <a href="{{ '/' | relative_url }}">Home</a>
+    </footer>
+  </main>
+</body>
+</html>
