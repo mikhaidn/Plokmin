@@ -7,6 +7,19 @@
   <meta name="description" content="Daniel “Plokmin” Mikhail — software engineer. Projects, writing, and miscellaneous experiments.">
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/theme.js"></script>
+<style>
+    .demos { display: grid; gap: 28px; }
+    .demo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; align-items: center; }
+    .demo video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius); background: #10141a; display: block; }
+    .demo figure { margin: 0; }
+    .demo figcaption { color: var(--muted); font-size: 0.82rem; margin-top: 6px; }
+    .demo h3 { margin: 0 0 6px; font-size: 1.3rem; line-height: 1.2; }
+    .demo p { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+    .demo p.hook { color: var(--text); font-size: 1rem; }
+    main { max-width: 940px; }
+    .list { max-width: 760px; }
+    @media (max-width: 700px) { .demo { grid-template-columns: minmax(0, 1fr); gap: 12px; } .demos { gap: 36px; } }
+  </style>
 </head>
 <body>
   <div id="orbit-container" aria-hidden="true"></div>
@@ -14,77 +27,62 @@
   <main>
     <header>
       <h1>Daniel Mikhail <span class="aka">· Plokmin</span></h1>
-      <p class="role">Software Engineer · Boston, MA · he/him</p>
+      <p class="role">Senior Software Engineer · Boston, MA · he/him</p>
       <p class="bio">
-        I build platform services, developer tooling, and full-stack systems — most recently
-        healthcare platform infrastructure at Verily. On the side: small web apps, math rabbit holes,
-        and guides for things people keep asking me about.
+        I build the shared layer that lets other people make something quickly, then work on it until it's easy to use.
+        For four years that was Verily's healthcare platform. Now it's games you play on any TV with a browser,
+        using the phones, hands and gamepads already in the room.
       </p>
       <ul class="links">
-        <li><a class="primary" href="DanMikhailResume.pdf">Resume (PDF)</a></li>
-        <li><a href="DanMikhailResume.html">Resume (web)</a></li>
+        <li><a class="primary" href="https://mikhaidn.github.io/PlokminTools/tools/lobby/">Play on your TV</a></li>
+        <li><a href="DanMikhailResume.pdf">Resume (PDF)</a></li>
         <li><a href="https://github.com/mikhaidn">GitHub</a></li>
         <li><a href="https://linkedin.com/in/danmikhail/">LinkedIn</a></li>
       </ul>
     </header>
 
-    <section id="software">
-      <h2>Software</h2>
-      <div class="grid">
-        <article class="card featured">
-          <h3><a href="https://mikhaidn.github.io/TheParlor/daily/">Parlor Daily</a></h3>
-          <p>A new FreeCell deal every day, the same for everyone, with streaks, a stats calendar,
-            shareable results and replays you can step through. It installs as an app and plays fully offline.
-            I started building it so my grandma could play card games without ads or a Wi-Fi connection.</p>
-          <ul class="tags">
-            <li><a href="https://mikhaidn.github.io/TheParlor/daily/">Play today's deal</a></li>
-            <li><a href="https://mikhaidn.github.io/TheParlor/">All games</a></li>
-            <li>PWA</li><li>Offline-first</li><li>Vanilla JS</li>
-          </ul>
+    <section id="demos">
+      <h2>Three to try first</h2>
+      <div class="demos">
+        <article class="demo">
+          <figure><video src="media/6-ball-monty.mp4" poster="media/6-ball-monty.jpg" muted loop playsinline preload="none" aria-label="Two tables of coloured pool balls; one player completes a hexagon"></video>
+<figcaption>The computer is playing both tables here.</figcaption></figure>          <div>
+            <h3><a href="https://mikhaidn.github.io/PlokminTools/tools/six-ball-monty/">6 Ball Monty</a></h3>
+            <p class="hook">A pool-hall puzzle battle for up to eight. Make a triangle, a line or a hexagon, and bury somebody else in eight-balls.</p>
+            <p><strong>The hard part:</strong> every phone runs the whole match itself, so your own moves land at once. When someone else's arrive late, it rewinds and replays them.</p>
+            <ul class="tags"><li><a href="https://mikhaidn.github.io/PlokminTools/tools/six-ball-monty/">Play</a></li><li><a href="https://github.com/mikhaidn/PlokminTools/tree/main/tools/six-ball-monty">How it works</a></li></ul>
+          </div>
         </article>
-
-        <article class="card featured">
-          <h3><a href="https://mikhaidn.github.io/PlokminFun/">Plokmin Fun</a></h3>
-          <p>A growing collection of small, mobile-friendly web apps and games built on a shared
-            React/TypeScript component library — solitaire, puzzles, a browser video trimmer,
-            a JavaScript playground, and peer-to-peer collaborative docs.</p>
-          <ul class="tags">
-            <li><a href="https://mikhaidn.github.io/PlokminFun/freecell/">FreeCell</a></li>
-            <li><a href="https://mikhaidn.github.io/PlokminFun/klondike/">Klondike</a></li>
-            <li><a href="https://mikhaidn.github.io/PlokminFun/light-vod-editor/">Video Editor</a></li>
-            <li><a href="https://mikhaidn.github.io/PlokminFun/">More apps →</a></li>
-          </ul>
+        <article class="demo">
+          <figure><video src="media/windfall.mp4" poster="media/windfall.jpg" muted loop playsinline preload="none" aria-label="Fruit flies past a white sheet and is sliced in the air"></video>
+<figcaption>Played with a mouse here, not a camera.</figcaption></figure>          <div>
+            <h3><a href="https://mikhaidn.github.io/PlokminTools/tools/windfall/">Windfall</a></h3>
+            <p class="hook">The wind throws fruit at your washing, and you cut it with your bare hands in front of a camera. No controller at all.</p>
+            <p><strong>The hard part:</strong> a camera sees you a moment late. The game measures that lag, then judges each cut by what you saw when you swung. The video never leaves your device.</p>
+            <ul class="tags"><li><a href="https://mikhaidn.github.io/PlokminTools/tools/windfall/">Play</a></li><li><a href="https://github.com/mikhaidn/PlokminTools/tree/main/tools/windfall">How it works</a></li></ul>
+          </div>
         </article>
-
-        <article class="card">
-          <h3><a href="https://github.com/mikhaidn/ElGatoDriver">Stream Deck Interface</a></h3>
-          <p>Custom Python HID interface for Elgato Stream Deck hardware, with cross-platform (macOS, Windows) audio controls.</p>
-          <ul class="tags"><li>Python</li><li>HID</li></ul>
-        </article>
-
-        <article class="card">
-          <h3><a href="orbits/index.html">Orbits!</a></h3>
-          <p>A mini WebGL solar system — two planets and some moons. (It's also the thing following your cursor.)</p>
-          <ul class="tags"><li>WebGL2</li><li>GLSL</li></ul>
-        </article>
-
-        <article class="card featured">
-          <h3><a href="down-payment-calculator.html">Down Payment Calculator</a></h3>
-          <p>A bare-bones static page to estimate monthly payments from home price and loan parameters.</p>
-          <ul class="tags"><li>HTML</li><li>JavaScript</li></ul>
-        </article>
-
-        <article class="card featured">
-          <h3><a href="https://github.com/mikhaidn/SemiprimeCalculations">Goldbach Conjecture Research</a></h3>
-          <p>If there's a square that isn't a square distance away from a semiprime, Goldbach's Conjecture is false.
-            Using bitmapping and multithreading, I extended the documented search space of two OEIS sequences by six orders of magnitude.</p>
-          <ul class="sub">
-            <li><a href="https://oeis.org/A241922">OEIS A241922</a> — every integer &gt; 2 seems to be a square distance from a semiprime</li>
-            <li><a href="https://oeis.org/A100570">OEIS A100570</a> — the (seemingly finite) numbers that aren't a square plus a semiprime</li>
-            <li><a href="https://raw.githubusercontent.com/mikhaidn/SemiprimeCalculations/main/Summary%20of%202%5E28%20results">Raw data up to 2<sup>28</sup></a></li>
-          </ul>
+        <article class="demo">
+          <figure><video src="media/freecell.mp4" poster="media/freecell.jpg" muted loop playsinline preload="none" aria-label="One FreeCell game in step on a TV and two phones"></video>
+<figcaption>A TV and two phones, all in the same game.</figcaption></figure>          <div>
+            <h3><a href="https://mikhaidn.github.io/PlokminTools/tools/freecell/">FreeCell, together</a></h3>
+            <p class="hook">I made an ad-free FreeCell so my grandma could play on her iPad. Now a whole room can play one game, on the TV and every phone.</p>
+            <p><strong>The hard part:</strong> when two people move at once, one move wins, everyone sees the same table, and nobody loses the card they're dragging.</p>
+            <ul class="tags"><li><a href="https://mikhaidn.github.io/PlokminTools/tools/freecell/">Play</a></li><li><a href="https://github.com/mikhaidn/PlokminTools/tree/main/tools/freecell">How it works</a></li></ul>
+          </div>
         </article>
       </div>
+    </section>
+
+    <section id="software">
+      <h2>More projects</h2>
+      <ul class="list">
+        <li><a href="https://mikhaidn.github.io/TheParlor/daily/">Parlor Daily</a><span>One FreeCell deal a day, the same for everyone, with streaks and replays. Works offline.</span></li>
+        <li><a href="https://github.com/mikhaidn/SemiprimeCalculations">Goldbach research</a><span>Pushed the documented search of two number sequences (OEIS <a href="https://oeis.org/A241922">A241922</a>, <a href="https://oeis.org/A100570">A100570</a>) six orders of magnitude further.</span></li>
+        <li><a href="https://mikhaidn.github.io/PlokminTools/tools/pdf-viewer/">PDF Viewer</a><span>Split panes, page ranges and side-by-side comparison. Files stay on your device.</span></li>
+        <li><a href="https://github.com/mikhaidn/ElGatoDriver">Stream Deck interface</a><span>Python driver for Elgato hardware, with audio controls for macOS and Windows.</span></li>
+        <li><a href="orbits/index.html">Orbits</a><span>A tiny WebGL solar system. It's also the thing following your cursor.</span></li>
+      </ul>
     </section>
 
     <section id="writing">
@@ -104,6 +102,20 @@
     </footer>
   </main>
 
+  <script>
+    // Demos play only while they are on screen, and not for people who asked for less motion.
+    (function () {
+      var videos = document.querySelectorAll('.demo video');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        videos.forEach(function (v) { v.controls = true; });
+        return;
+      }
+      var seen = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause(); });
+      }, { threshold: 0.5 });
+      videos.forEach(function (v) { seen.observe(v); });
+    })();
+  </script>
   <script>
     (function () {
       // Cursor-following Orbits: only for mouse users who haven't asked for reduced motion.

@@ -1,7 +1,7 @@
 // Day/night toggle. Loaded in <head> so a saved choice applies before first paint.
 (function () {
   var root = document.documentElement;
-  var saved = localStorage.getItem('theme');
+  var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
   if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
 
   function current() {
@@ -22,7 +22,7 @@
     btn.addEventListener('click', function () {
       var next = current() === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
       label();
     });
     label();
