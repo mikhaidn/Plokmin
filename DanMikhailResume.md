@@ -1,56 +1,56 @@
 # Daniel Mikhail
 
-## Senior Software Engineer | APIs, Developer Platforms & Distributed Systems
+## Senior Software Engineer | Platforms, Real-Time Systems & the Products on Top
 ------------------------------------------------------  -  ---------------------------------------------------------------- - -----------------------------------------------------------------
 [dan.mikhail@gmail.com](mailto:dan.mikhail@gmail.com)   |  [mikhaidn.github.io/Plokmin](https://mikhaidn.github.io/Plokmin) | [linkedin.com/in/danmikhail](https://linkedin.com/in/danmikhail/)
 ------------------------------------------------------  -  ---------------------------------------------------------------- - -----------------------------------------------------------------
 
-Software engineer who builds the APIs and platforms other engineers build on (Go, REST/gRPC, distributed systems), looking to bring that to software that drives physical machines. 7+ years across Verily's HIPAA-regulated healthcare platform and Yahoo's production data pipelines. I design for the person on the other side of the interface and foster the engineering communities around me.
+I build the shared layer that lets other people make something quickly, then work on it until it is easy to use. 7+ years across Verily’s HIPAA-regulated healthcare platform and Yahoo’s advertising data pipelines (Go, TypeScript, Python). Since leaving Verily I have built a browser platform that turns phones, cameras and gamepads into controllers for games on a shared screen.
 
 Experience
 ---------
 
----------------------------------------------------------------------                          -----------------------
-**Verily Life Sciences (Alphabet)**, Software Engineer | (Boston, MA)                          July 2022 - August 2026
----------------------------------------------------------------------                          -----------------------
+---------------------------------------------------------------------      -----------------------
+**Verily Life Sciences (Alphabet)**, Software Engineer | (Boston, MA)      July 2022 - August 2026
+---------------------------------------------------------------------      -----------------------
 
-REST and gRPC services for a modular, HIPAA-regulated diabetes care and research platform (Go, React/TypeScript, GCP, FHIR healthcare data standard)
+- **Freed other teams from waiting on mine.** Built the participant APIs (Go, gRPC, FHIR) that **100+ engineers** built features on, with an extension layer for adding their own data without changing the core model.
+- **Closed 700 patient accounts to make a March 2026 contract deadline.** One closure meant about 200 operations and could time out. I turned a hackathon idea into a bulk tool that did them all, sparing clinical staff an **estimated 58 hours** of manual work.
+- **Turned two-week patient data fixes into one-day jobs** with a reusable backfill framework. Senior engineers with urgent fixes of their own chose to use it.
+- **Let clinicians move on while the system finished the work.** Moved account closure, which touched about 7 services, out of the browser and into one backend workflow with safe retries. Three engineers built it in parallel.
+- **Kept teams from blocking each other on Disenrollment.** As lead engineer, turned requirements from clinicians, Product, UX and 4+ senior engineers into API contracts, so each team could build on its own.
+- **Halved MVP delivery time** for clinician dashboard features by splitting the work so junior engineers could build in parallel. The React components became the reference for 4+ teams.
+- **Kept the platform moving through turnover.** My guides and contract tests onboarded 10+ engineers and PMs. Also co-led a mentorship program of about 20 pairs.
 
-* **APIs & System Design**
-  - Built the **Participant System's APIs** that **100+ engineers** built features on, around its domain model: CRUD plus clinical data consistency and validation, and **async multi-step workflows (sagas)** across services
-  - Designed the hardest of those sagas, Close Account, as **one backend request** instead of frontend fanout, so **3 engineers built it in parallel**; carried the HIPAA-compliant rollout through cross-service debugging and rate-limit negotiation
-  - Lead engineer for **Disenrollment**: turned requirements from clinical experts, UX/PM, and 4+ senior/staff engineers into the implementation and the **API contracts** between teams
-  - Let downstream teams add the participant data they needed **without changing the core model**, by designing an extension layer on FHIR resources
+------------------------------------------------------------------------------------      ------------------------
+**Verizon Media Group (Yahoo!)**, Software and Production Engineer | (Champaign, IL)      August 2018 - March 2021
+------------------------------------------------------------------------------------      ------------------------
 
-* **Developer Platform & Tooling**
-  - Kept contracts stable while the Participant squad rotated through **10+ engineers and PMs**: wrote the developer guides and contract tests that onboarded them and let other teams integrate on their own
-  - Built a **reusable backfill framework** and multithreaded client (rate limiting, safe pagination, provenance) that cut bulk data fixes from **~2 weeks to 1 day**, at 2–3 runs a month of ~1,000 patients each
-  - Cut Consent System test cycle time **75%** by decoupling frontend and backend test suites
+- **Caught pipeline trouble before it became a missed deadline.** Ran production for advertising data pipelines on Hadoop, and built a tool showing the live health of multiple streaming pipelines.
+- Automated pipeline expansion and monitoring (Python, Django, AWS), and delivered COPPA and GDPR work ahead of schedule.
 
-* **Frontend Platform & Mentorship**
-  - Built the core React/TypeScript components of a micro-frontend that became the **reference for 4+ teams**; split it into a Backend-for-Frontend architecture so junior engineers worked in parallel, **halving MVP delivery time**
-  - **Co-led the team mentorship program**: ~20 active mentor/mentee pairings, with lesson plans I designed
+Independent Work, 2025 - 2026
+---------
 
+I set the direction, playtest on real devices and decide what ships. AI coding agents (Claude) write most of the code.
 
---------------------------------------------------------------------------------                                       ------------------------
-**Verizon Media Group (Yahoo!)**, Software Production Engineer | (Champaign, IL)                                       August 2018 - March 2021
---------------------------------------------------------------------------------                                       ------------------------
+**[Plokmin Tools](https://mikhaidn.github.io/PlokminTools/)**, phones as controllers for games in a TV’s browser (TypeScript, WebRTC, MediaPipe)
 
-Production owner for advertising data pipelines on Hadoop (Pig, Oozie, Spark) across AWS and on-prem RedHat clusters
+- **A room of up to eight can start playing by scanning a code**, with no app to install and no game server to run. One shared layer handles pairing, clock sync and rollback for every game.
+- **Camera games feel fair despite the lag.** They track bodies on the device, measure the delay, and judge each swing by what the player saw at the time.
+- 1,379 unit tests, plus browser tests that play the games, make frequent releases safer.
 
-- Automated pipeline expansion and monitoring (Python, Django, AWS Redshift/EC2/SNS, Bash)
-- Built a full-stack **monitoring tool** giving real-time health visibility across multiple streaming pipelines
-- Delivered urgent compliance work (COPPA, GDPR) **ahead of schedule**; coordinated Spectre/Meltdown patching across on-prem clusters
+**[The Parlor](https://mikhaidn.github.io/TheParlor/)**, offline card games, started so my grandma could play without ads (JavaScript, PWA)
 
+- Seven playable games, a daily FreeCell deal and replays that fit in a link.
 
 Education
 ---------
-- **Master of Computer Science (MCS)**, University of Illinois Urbana-Champaign — 2021 – 2024
-- **B.S., Computer Science**, Rose-Hulman Institute of Technology, Terre Haute, IN — 2014 – 2018
+- **Master of Computer Science (MCS)**, University of Illinois Urbana-Champaign, 2021 - 2024
+- **B.S., Computer Science**, Rose-Hulman Institute of Technology, Terre Haute, IN, 2014 - 2018
 
 Core Skills
 ---------
-- **Languages:** Go · Python · TypeScript · Java · SQL
-- **APIs & Architecture:** REST · gRPC · Domain-Driven Design · Distributed Systems · Async Workflows (Sagas)
-- **Platform & DevOps:** GCP · AWS · Docker · Kubernetes · CI/CD · Developer Tooling
-- **Interests:** Human-Computer Interaction · Education · Physical & Data Modeling
+- **Languages:** Go, TypeScript, Python, SQL, Java
+- **Systems:** REST, gRPC, WebRTC, distributed systems, sagas, data pipelines (Hadoop, Spark)
+- **Platform:** GCP, AWS, Docker, Kubernetes, CI/CD, contract testing
