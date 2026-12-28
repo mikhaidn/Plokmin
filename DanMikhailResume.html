@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title> </title>
+  <title>Daniel Mikhail - Resume</title>
   <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -25,7 +25,6 @@ vertical-align: middle;
 size: letter;
 margin: 0.32in 0.48in;
 }
-
 :root { --fill: 1; }
 * { box-sizing: border-box; }
 html, body {
@@ -37,7 +36,6 @@ line-height: calc(1.22 + (var(--fill) - 1) * 0.12);
 color: #2a2a2a;
 background: white;
 }
-
 h1 {
 font-family: "Helvetica", "Arial", sans-serif;
 font-size: 22pt;
@@ -47,7 +45,6 @@ letter-spacing: 0.2pt;
 color: #111;
 border-bottom: none;
 }
-
 h2 {
 font-family: "Helvetica", "Arial", sans-serif;
 font-size: 10pt;
@@ -59,7 +56,6 @@ padding-bottom: calc(2pt * var(--fill));
 border-bottom: 0.75pt solid #111;
 color: #111;
 }
-
 h1 + h2 {
 font-size: 11.5pt;
 font-weight: 400;
@@ -73,7 +69,6 @@ margin: 0 0 calc(6pt * var(--fill)) 0;
 }
 header.title, h1.title { display: none; }
 p { margin: calc(2pt * var(--fill)) 0; color: #2a2a2a; }
-
 table {
 width: 100%;
 border-collapse: collapse;
@@ -87,7 +82,6 @@ vertical-align: top;
 }
 thead, tbody, tr { border: none !important; }
 thead { display: none; }
-
 body > table:first-of-type {
 margin: calc(1pt * var(--fill)) 0 calc(6pt * var(--fill)) 0;
 }
@@ -102,7 +96,6 @@ body > table:first-of-type td:nth-child(even) {
 color: #bbb;
 font-weight: 300;
 }
-
 body > table:not(:first-of-type) {
 margin: calc(4pt * var(--fill)) 0 calc(1pt * var(--fill)) 0;
 }
@@ -121,7 +114,6 @@ font-size: 9.75pt;
 color: #555;
 font-style: italic;
 }
-
 body > ul {
 list-style: none;
 padding-left: 0;
@@ -141,7 +133,6 @@ top: -0.5pt;
 color: #888;
 font-size: 10pt;
 }
-
 body > ul > li:has(> ul) {
 padding-left: 0;
 margin: calc(3pt * var(--fill)) 0 0 0;
@@ -158,7 +149,6 @@ color: #111;
 margin: 0 0 calc(2pt * var(--fill)) 0;
 letter-spacing: 0.15pt;
 }
-
 body > ul > li > ul {
 list-style: none;
 padding-left: 0;
@@ -178,15 +168,12 @@ top: -0.5pt;
 color: #888;
 font-size: 10pt;
 }
-
 a { color: #222; text-decoration: none; }
 strong { font-weight: 700; color: #111; }
 em { font-style: italic; }
-
 h1, h2 { page-break-after: avoid; }
 li, table { page-break-inside: avoid; }
 body > ul > li { page-break-inside: avoid; }
-
 h2#skills + ul {
 list-style: none;
 padding-left: 0;
@@ -204,13 +191,10 @@ content: none;
 </style>
 </head>
 <body>
-<header id="title-block-header">
-<h1 class="title"> </h1>
-</header>
 <h1 id="daniel-mikhail">Daniel Mikhail</h1>
-<h2 id="senior-software-engineer-apis-developer-platforms-distributed-systems">Senior
-Software Engineer | APIs, Developer Platforms &amp; Distributed
-Systems</h2>
+<h2 id="senior-software-engineer-platforms-real-time-systems-the-products-on-top">Senior
+Software Engineer | Platforms, Real-Time Systems &amp; the Products on
+Top</h2>
 <table>
 <tbody>
 <tr class="odd">
@@ -222,12 +206,12 @@ Systems</h2>
 </tr>
 </tbody>
 </table>
-<p>Software engineer who builds the APIs and platforms other engineers
-build on (Go, REST/gRPC, distributed systems), looking to bring that to
-software that drives physical machines. 7+ years across Verily’s
-HIPAA-regulated healthcare platform and Yahoo’s production data
-pipelines. I design for the person on the other side of the interface
-and foster the engineering communities around me.</p>
+<p>I build the shared layer that lets other people make something
+quickly, then work on it until it is easy to use. 7+ years across
+Verily’s HIPAA-regulated healthcare platform and Yahoo’s advertising
+data pipelines (Go, TypeScript, Python). Since leaving Verily I have
+built a browser platform that turns phones, cameras and gamepads into
+controllers for games on a shared screen.</p>
 <h2 id="experience">Experience</h2>
 <table>
 <tbody>
@@ -238,89 +222,89 @@ and foster the engineering communities around me.</p>
 </tr>
 </tbody>
 </table>
-<p>REST and gRPC services for a modular, HIPAA-regulated diabetes care
-and research platform (Go, React/TypeScript, GCP, FHIR healthcare data
-standard)</p>
 <ul>
-<li><strong>APIs &amp; System Design</strong>
-<ul>
-<li>Built the <strong>Participant System’s APIs</strong> that
-<strong>100+ engineers</strong> built features on, around its domain
-model: CRUD plus clinical data consistency and validation, and
-<strong>async multi-step workflows (sagas)</strong> across services</li>
-<li>Designed the hardest of those sagas, Close Account, as <strong>one
-backend request</strong> instead of frontend fanout, so <strong>3
-engineers built it in parallel</strong>; carried the HIPAA-compliant
-rollout through cross-service debugging and rate-limit negotiation</li>
-<li>Lead engineer for <strong>Disenrollment</strong>: turned
-requirements from clinical experts, UX/PM, and 4+ senior/staff engineers
-into the implementation and the <strong>API contracts</strong> between
-teams</li>
-<li>Let downstream teams add the participant data they needed
-<strong>without changing the core model</strong>, by designing an
-extension layer on FHIR resources</li>
-</ul></li>
-<li><strong>Developer Platform &amp; Tooling</strong>
-<ul>
-<li>Kept contracts stable while the Participant squad rotated through
-<strong>10+ engineers and PMs</strong>: wrote the developer guides and
-contract tests that onboarded them and let other teams integrate on
-their own</li>
-<li>Built a <strong>reusable backfill framework</strong> and
-multithreaded client (rate limiting, safe pagination, provenance) that
-cut bulk data fixes from <strong>~2 weeks to 1 day</strong>, at 2–3 runs
-a month of ~1,000 patients each</li>
-<li>Cut Consent System test cycle time <strong>75%</strong> by
-decoupling frontend and backend test suites</li>
-</ul></li>
-<li><strong>Frontend Platform &amp; Mentorship</strong>
-<ul>
-<li>Built the core React/TypeScript components of a micro-frontend that
-became the <strong>reference for 4+ teams</strong>; split it into a
-Backend-for-Frontend architecture so junior engineers worked in
-parallel, <strong>halving MVP delivery time</strong></li>
-<li><strong>Co-led the team mentorship program</strong>: ~20 active
-mentor/mentee pairings, with lesson plans I designed</li>
-</ul></li>
+<li><strong>Freed other teams from waiting on mine.</strong> Built the
+participant APIs (Go, gRPC, FHIR) that <strong>100+ engineers</strong>
+built features on, with an extension layer for adding their own data
+without changing the core model.</li>
+<li><strong>Closed 700 patient accounts to make a March 2026 contract
+deadline.</strong> One closure meant about 200 operations and could time
+out. I turned a hackathon idea into a bulk tool that did them all,
+sparing clinical staff an <strong>estimated 58 hours</strong> of manual
+work.</li>
+<li><strong>Turned two-week patient data fixes into one-day
+jobs</strong> with a reusable backfill framework. Senior engineers with
+urgent fixes of their own chose to use it.</li>
+<li><strong>Let clinicians move on while the system finished the
+work.</strong> Moved account closure, which touched about 7 services,
+out of the browser and into one backend workflow with safe retries.
+Three engineers built it in parallel.</li>
+<li><strong>Kept teams from blocking each other on
+Disenrollment.</strong> As lead engineer, turned requirements from
+clinicians, Product, UX and 4+ senior engineers into API contracts, so
+each team could build on its own.</li>
+<li><strong>Halved MVP delivery time</strong> for clinician dashboard
+features by splitting the work so junior engineers could build in
+parallel. The React components became the reference for 4+ teams.</li>
+<li><strong>Kept the platform moving through turnover.</strong> My
+guides and contract tests onboarded 10+ engineers and PMs. Also co-led a
+mentorship program of about 20 pairs.</li>
 </ul>
 <table>
 <tbody>
 <tr class="odd">
-<td><strong>Verizon Media Group (Yahoo!)</strong>, Software Production
-Engineer | (Champaign, IL)</td>
+<td><strong>Verizon Media Group (Yahoo!)</strong>, Software and
+Production Engineer | (Champaign, IL)</td>
 <td>August 2018 - March 2021</td>
 </tr>
 </tbody>
 </table>
-<p>Production owner for advertising data pipelines on Hadoop (Pig,
-Oozie, Spark) across AWS and on-prem RedHat clusters</p>
 <ul>
-<li>Automated pipeline expansion and monitoring (Python, Django, AWS
-Redshift/EC2/SNS, Bash)</li>
-<li>Built a full-stack <strong>monitoring tool</strong> giving real-time
-health visibility across multiple streaming pipelines</li>
-<li>Delivered urgent compliance work (COPPA, GDPR) <strong>ahead of
-schedule</strong>; coordinated Spectre/Meltdown patching across on-prem
-clusters</li>
+<li><strong>Caught pipeline trouble before it became a missed
+deadline.</strong> Ran production for advertising data pipelines on
+Hadoop, and built a tool showing the live health of multiple streaming
+pipelines.</li>
+<li>Automated pipeline expansion and monitoring (Python, Django, AWS),
+and delivered COPPA and GDPR work ahead of schedule.</li>
+</ul>
+<h2 id="independent-work-2025---2026">Independent Work, 2025 - 2026</h2>
+<p>I set the direction, playtest on real devices and decide what ships.
+AI coding agents (Claude) write most of the code.</p>
+<p><strong><a href="https://mikhaidn.github.io/PlokminTools/">Plokmin
+Tools</a></strong>, phones as controllers for games in a TV’s browser
+(TypeScript, WebRTC, MediaPipe)</p>
+<ul>
+<li><strong>A room of up to eight can start playing by scanning a
+code</strong>, with no app to install and no game server to run. One
+shared layer handles pairing, clock sync and rollback for every
+game.</li>
+<li><strong>Camera games feel fair despite the lag.</strong> They track
+bodies on the device, measure the delay, and judge each swing by what
+the player saw at the time.</li>
+<li>1,379 unit tests, plus browser tests that play the games, make
+frequent releases safer.</li>
+</ul>
+<p><strong><a href="https://mikhaidn.github.io/TheParlor/">The
+Parlor</a></strong>, offline card games, started so my grandma could
+play without ads (JavaScript, PWA)</p>
+<ul>
+<li>Seven playable games, a daily FreeCell deal and replays that fit in
+a link.</li>
 </ul>
 <h2 id="education">Education</h2>
 <ul>
 <li><strong>Master of Computer Science (MCS)</strong>, University of
-Illinois Urbana-Champaign — 2021 – 2024</li>
+Illinois Urbana-Champaign, 2021 - 2024</li>
 <li><strong>B.S., Computer Science</strong>, Rose-Hulman Institute of
-Technology, Terre Haute, IN — 2014 – 2018</li>
+Technology, Terre Haute, IN, 2014 - 2018</li>
 </ul>
 <h2 id="core-skills">Core Skills</h2>
 <ul>
-<li><strong>Languages:</strong> Go · Python · TypeScript · Java ·
-SQL</li>
-<li><strong>APIs &amp; Architecture:</strong> REST · gRPC ·
-Domain-Driven Design · Distributed Systems · Async Workflows
-(Sagas)</li>
-<li><strong>Platform &amp; DevOps:</strong> GCP · AWS · Docker ·
-Kubernetes · CI/CD · Developer Tooling</li>
-<li><strong>Interests:</strong> Human-Computer Interaction · Education ·
-Physical &amp; Data Modeling</li>
+<li><strong>Languages:</strong> Go, TypeScript, Python, SQL, Java</li>
+<li><strong>Systems:</strong> REST, gRPC, WebRTC, distributed systems,
+sagas, data pipelines (Hadoop, Spark)</li>
+<li><strong>Platform:</strong> GCP, AWS, Docker, Kubernetes, CI/CD,
+contract testing</li>
 </ul>
 </body>
 </html>
