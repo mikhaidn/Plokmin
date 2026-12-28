@@ -15,7 +15,7 @@ Experience
 ---------------------------------------------------------------------      -----------------------
 
 - **Freed other teams from waiting on mine.** Built the participant APIs (Go, gRPC, FHIR) that **100+ engineers** built features on, with an extension layer for adding their own data without changing the core model.
-- **Closed 700 patient accounts to make a March 2026 contract deadline.** One closure meant about 200 operations and could time out. I turned a hackathon idea into a bulk tool that did them all, sparing clinical staff an **estimated 58 hours** of manual work.
+- **Closed 700 patient accounts to make a March 2026 contract deadline.** One closure meant about 200 operations and could time out. I turned a hackathon idea into a bulk tool that did them all, sparing clinical staff an **estimated 58 extra hours** of urgent work that week.
 - **Turned two-week patient data fixes into one-day jobs** with a reusable backfill framework. Senior engineers with urgent fixes of their own chose to use it.
 - **Let clinicians move on while the system finished the work.** Moved account closure, which touched about 7 services, out of the browser and into one backend workflow with safe retries. Three engineers built it in parallel.
 - **Kept teams from blocking each other on Disenrollment.** As lead engineer, turned requirements from clinicians, Product, UX and 4+ senior engineers into API contracts, so each team could build on its own.
